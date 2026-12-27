@@ -26,7 +26,7 @@ scripts/config --enable MODULE_UNLOAD
 scripts/config --enable BLK_DEV_INITRD
 scripts/config --enable IKCONFIG
 scripts/config --enable IKCONFIG_PROC
-scripts/config --set-str LOCALVERSION "-gpt-vm"
+export LOCALVERSION="-gpt-vm"
 scripts/config --disable LOCALVERSION_AUTO
 
 # QEMU virt platform, serial console, block/network/console devices.
