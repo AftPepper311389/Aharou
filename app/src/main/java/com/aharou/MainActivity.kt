@@ -114,13 +114,11 @@ import com.aharou.feature.settings.data.repository.BackgroundSettingsRepository
 import com.aharou.feature.settings.data.repository.ScreenOnSettingsRepository
 import com.aharou.feature.settings.data.repository.ThemeSettingsRepository
 import com.aharou.feature.settings.presentation.ChatSettingsViewModel
-import com.aharou.feature.settings.presentation.UpdateCheckUiState
 import com.aharou.feature.settings.presentation.component.githubReleaseUrl
 import com.aharou.feature.settings.presentation.component.rememberSettingsViewModel
 import com.aharou.feature.settings.presentation.component.AppThemeHost
 import com.aharou.feature.settings.presentation.component.SettingsScreen
 import com.aharou.feature.settings.presentation.component.rememberAppAppearance
-import com.aharou.feature.settings.presentation.component.UpdateCheckDialog
 import com.aharou.feature.settings.presentation.component.decodeBackgroundBitmap
 import com.aharou.feature.settings.presentation.component.openUrl
 import com.aharou.feature.settings.presentation.component.settingsPageBackground
@@ -521,11 +519,6 @@ fun AppNavigation(
         if (onboardingUiState.active && currentRoute != null && currentRoute != route) {
             navController.navigate(route) { launchSingleTop = true }
         }
-    }
-
-    androidx.lifecycle.compose.LifecycleResumeEffect(settingsViewModel) {
-        settingsViewModel.checkUpdate(manual = false)
-        onPauseOrDispose { }
     }
 
     // 返回键：抽屉开着先收起；否则退到后台而不是结束任务（理由见 RootBackHandler）。
@@ -1220,26 +1213,6 @@ fun AppNavigation(
     }
 
     com.aharou.feature.agent.presentation.component.PendingQuestionGlobalBanner(agentViewModel, currentRoute == "chat") { sid -> agentViewModel.selectSession(sid); navController.navigate("chat") { launchSingleTop = true } }
-
-    // 检查更新弹窗（全局宿主：自动检测与关于页手动检查共用，覆盖所有页面）
-    val updateCheckState by settingsViewModel.updateCheckState.collectAsStateWithLifecycle()
-    val updateDownloadState by settingsViewModel.updateDownloadState.collectAsStateWithLifecycle()
-    if (updateCheckState != UpdateCheckUiState.Idle) {
-        val version = remember { settingsViewModel.currentAppVersion() }
-        UpdateCheckDialog(
-            state = updateCheckState,
-            downloadState = updateDownloadState,
-            currentVersion = version,
-            onDismiss = { settingsViewModel.dismissUpdateCheck() },
-            onDownload = { settingsViewModel.downloadUpdate() },
-            onCancelDownload = { settingsViewModel.cancelDownload() },
-            onInstall = com.aharou.feature.settings.presentation.component.rememberUpdateInstaller(settingsViewModel),
-            onOpenRelease = { tag ->
-                openUrl(context, githubReleaseUrl(tag))
-                settingsViewModel.dismissUpdateCheck()
-            }
-        )
-    }
 
     // 外部分享进来的文件：确认「预览 / 插入输入框 / 取消」后才投给聊天面板。
     // 本函数是独立 Composable，够不到 Activity 的注入字段，走 EntryPoint 取同一个单例。
