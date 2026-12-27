@@ -61,25 +61,11 @@ import compose.icons.feathericons.Tag
  * GitHub 仓库、开源许可证。检查更新逻辑与弹窗由全局 [SettingsViewModel] 承载，
  * 本页只负责触发与展示设置项。
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AboutSection(
-    updateCheckEnabled: Boolean,
-    updateCheckChannel: UpdateChannel,
-    autoDownloadEnabled: Boolean,
-    autoInstallEnabled: Boolean,
-    onToggleUpdateCheck: (Boolean) -> Unit,
-    onSelectChannel: (UpdateChannel) -> Unit,
-    onToggleAutoDownload: (Boolean) -> Unit,
-    onToggleAutoInstall: (Boolean) -> Unit,
-    onCheckUpdate: () -> Unit,
-    onRestartOnboarding: () -> Unit,
-    latestVersionCheck: VersionCheckSnapshot = VersionCheckSnapshot()
+    onRestartOnboarding: () -> Unit
 ) {
     val context = LocalContext.current
-    var showChannelSheet by remember { mutableStateOf(false) }
-
-    // 通过 PackageManager 读取 versionName/versionCode（项目未开启 BuildConfig）
     val appInfo = remember {
         runCatching {
             val pm = context.packageManager
@@ -93,9 +79,6 @@ internal fun AboutSection(
             AppVersion(name = info.versionName ?: "unknown", code = code)
         }.getOrDefault(AppVersion("unknown", 0L))
     }
-
-    // 应用图标：用 PackageManager.loadIcon 加载自适应图标，避免 mipmap-anydpi 的 XML
-    // 在 Compose painterResource 中不被支持的问题（Only VectorDrawables and rasterized types）。
     val appIcon = remember { loadAppIconBitmap(context) }
 
     Column(
@@ -107,81 +90,13 @@ internal fun AboutSection(
         verticalArrangement = Arrangement.spacedBy(Spacing.md)
     ) {
         AboutHeaderCard(appName = stringResource(R.string.app_name), appIcon = appIcon)
-
         SettingsGroup {
-            // 版本：点击手动检查更新
             SettingsRow(
                 icon = FeatherIcons.Tag,
                 title = stringResource(R.string.about_version),
-                onClick = onCheckUpdate,
                 trailing = {
                     Text(
                         text = "v${appInfo.name}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.semanticColors.subtleText
-                    )
-                }
-            )
-            SettingsDivider()
-            // 最新版本：未检查/失败时不编造版本号，只说状态
-            SettingsRow(
-                icon = FeatherIcons.RefreshCw,
-                title = stringResource(R.string.about_latest_version),
-                onClick = onCheckUpdate,
-                trailing = {
-                    Text(
-                        text = when (latestVersionCheck.state) {
-                            VersionCheckState.NEW_VERSION -> latestVersionCheck.latestVersion
-                                ?.let { "v${it.removePrefix("v")}" } ?: stringResource(R.string.about_version_not_checked)
-                            VersionCheckState.UP_TO_DATE -> stringResource(R.string.about_up_to_date)
-                            VersionCheckState.ERROR -> stringResource(R.string.about_check_failed)
-                            VersionCheckState.NONE -> stringResource(R.string.about_version_not_checked)
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.semanticColors.subtleText
-                    )
-                }
-            )
-            SettingsDivider()
-            // 自动检查更新：开关
-            SettingsRow(
-                icon = FeatherIcons.RefreshCw,
-                title = stringResource(R.string.about_auto_check_update),
-                subtitle = stringResource(R.string.about_auto_check_update_desc),
-                modifier = Modifier.toggleable(updateCheckEnabled, role = Role.Switch, onValueChange = onToggleUpdateCheck),
-                trailing = { AppSwitch(checked = updateCheckEnabled, onCheckedChange = null) }
-            )
-            SettingsDivider()
-            // 自动下载更新包：检测到新版本就提前下好（国内源）
-            SettingsRow(
-                title = stringResource(R.string.about_auto_download_update),
-                subtitle = stringResource(R.string.about_auto_download_update_desc),
-                modifier = Modifier.toggleable(autoDownloadEnabled, role = Role.Switch, onValueChange = onToggleAutoDownload),
-                trailing = { AppSwitch(checked = autoDownloadEnabled, onCheckedChange = null) }
-            )
-            SettingsDivider()
-            // 下载后自动静默安装（需 Shizuku）
-            SettingsRow(
-                title = stringResource(R.string.about_auto_install_update),
-                subtitle = stringResource(R.string.about_auto_install_update_desc),
-                modifier = Modifier.toggleable(autoInstallEnabled, role = Role.Switch, onValueChange = onToggleAutoInstall),
-                trailing = { AppSwitch(checked = autoInstallEnabled, onCheckedChange = null) }
-            )
-            SettingsDivider()
-            // 更新通道
-            SettingsRow(
-                icon = FeatherIcons.Globe,
-                title = stringResource(R.string.about_update_channel),
-                onClick = { showChannelSheet = true },
-                trailing = {
-                    Text(
-                        text = stringResource(
-                            if (updateCheckChannel == UpdateChannel.STABLE) {
-                                R.string.update_channel_stable
-                            } else {
-                                R.string.update_channel_latest
-                            }
-                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.semanticColors.subtleText
                     )
@@ -194,31 +109,18 @@ internal fun AboutSection(
                 onClick = onRestartOnboarding
             )
             SettingsDivider()
-            // GitHub 仓库
             SettingsRow(
                 icon = FeatherIcons.Github,
                 title = stringResource(R.string.about_github_repo),
                 onClick = { openUrl(context, GITHUB_REPO_URL) }
             )
             SettingsDivider()
-            // 许可证
             SettingsRow(
                 icon = FeatherIcons.Book,
                 title = stringResource(R.string.about_license),
                 onClick = { openUrl(context, LICENSE_URL) }
             )
         }
-    }
-
-    if (showChannelSheet) {
-        UpdateChannelSheet(
-            current = updateCheckChannel,
-            onSelect = {
-                onSelectChannel(it)
-                showChannelSheet = false
-            },
-            onDismiss = { showChannelSheet = false }
-        )
     }
 }
 
@@ -445,6 +347,6 @@ private fun loadAppIconBitmap(context: Context): ImageBitmap? {
     }.getOrNull()
 }
 
-private const val GITHUB_REPO_URL = "https://github.com/520huxiangli/Aharou"
-private const val LICENSE_URL = "https://github.com/520huxiangli/Aharou/blob/master/LICENSE"
+private const val GITHUB_REPO_URL = "https://github.com/AftPepper311389/Aharou"
+private const val LICENSE_URL = "https://github.com/AftPepper311389/Aharou/blob/master/LICENSE"
 private const val ICON_PX_DP = 48

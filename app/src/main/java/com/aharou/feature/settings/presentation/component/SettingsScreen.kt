@@ -275,8 +275,6 @@ fun SettingsScreen(
     val containerOsMap by viewModel.containerOsMap.collectAsStateWithLifecycle()
     val remoteConnections by viewModel.remoteConnections.collectAsStateWithLifecycle()
     val tokenStats by viewModel.tokenStats.collectAsStateWithLifecycle()
-    val updateCheckEnabled by viewModel.updateCheckEnabled.collectAsStateWithLifecycle()
-    val updateCheckChannel by viewModel.updateCheckChannel.collectAsStateWithLifecycle()
     val autoDownloadEnabled by viewModel.autoDownloadEnabled.collectAsStateWithLifecycle()
     val autoInstallEnabled by viewModel.autoInstallEnabled.collectAsStateWithLifecycle()
     val containerAnnouncementText by viewModel.containerAnnouncementText.collectAsStateWithLifecycle()
@@ -1387,18 +1385,7 @@ fun SettingsScreen(
                 SettingsSection.SubAgentEditor -> {} // 已在上方 early return 处理
                 SettingsSection.PromptEditor -> {} // 已在上方 early return 处理
                 SettingsSection.RemoteServers -> {} // 已在上方 early return 处理
-                SettingsSection.About -> AboutSection(
-                    onRestartOnboarding = onRestartOnboarding,
-                    updateCheckEnabled = updateCheckEnabled,
-                    updateCheckChannel = updateCheckChannel,
-                    autoDownloadEnabled = autoDownloadEnabled,
-                    autoInstallEnabled = autoInstallEnabled,
-                    onToggleUpdateCheck = { viewModel.setUpdateCheckEnabled(it) },
-                    onSelectChannel = { viewModel.setUpdateCheckChannel(it) },
-                    onToggleAutoDownload = { viewModel.setAutoDownloadEnabled(it) },
-                    onToggleAutoInstall = { viewModel.setAutoInstallEnabled(it) },
-                    onCheckUpdate = { viewModel.checkUpdate(manual = true) }, latestVersionCheck = viewModel.lastVersionCheck.collectAsStateWithLifecycle().value
-                )
+                SettingsSection.About -> AboutSection(onRestartOnboarding = onRestartOnboarding)
             }
         }
     }
