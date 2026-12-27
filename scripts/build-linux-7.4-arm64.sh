@@ -21,79 +21,79 @@ make defconfig
 
 # Full ARM64 kernel for QEMU's generic "virt" machine. Drivers required by the VM
 # are built in so boot does not depend on an initramfs containing host modules.
-scripts/config --enable CONFIG_MODULES
-scripts/config --enable CONFIG_MODULE_UNLOAD
-scripts/config --enable CONFIG_BLK_DEV_INITRD
-scripts/config --enable CONFIG_IKCONFIG
-scripts/config --enable CONFIG_IKCONFIG_PROC
-scripts/config --set-str CONFIG_LOCALVERSION "-gpt-vm"
-scripts/config --disable CONFIG_LOCALVERSION_AUTO
+scripts/config --enable MODULES
+scripts/config --enable MODULE_UNLOAD
+scripts/config --enable BLK_DEV_INITRD
+scripts/config --enable IKCONFIG
+scripts/config --enable IKCONFIG_PROC
+scripts/config --set-str LOCALVERSION "-gpt-vm"
+scripts/config --disable LOCALVERSION_AUTO
 
 # QEMU virt platform, serial console, block/network/console devices.
-scripts/config --enable CONFIG_ARM_AMBA
-scripts/config --enable CONFIG_ARM_PSCI_FW
-scripts/config --enable CONFIG_SERIAL_AMBA_PL011
-scripts/config --enable CONFIG_SERIAL_AMBA_PL011_CONSOLE
-scripts/config --enable CONFIG_SERIAL_EARLYCON
-scripts/config --enable CONFIG_VIRTIO
-scripts/config --enable CONFIG_VIRTIO_MMIO
-scripts/config --enable CONFIG_VIRTIO_BLK
-scripts/config --enable CONFIG_VIRTIO_NET
-scripts/config --enable CONFIG_VIRTIO_CONSOLE
-scripts/config --enable CONFIG_HW_RANDOM_VIRTIO
+scripts/config --enable ARM_AMBA
+scripts/config --enable ARM_PSCI_FW
+scripts/config --enable SERIAL_AMBA_PL011
+scripts/config --enable SERIAL_AMBA_PL011_CONSOLE
+scripts/config --enable SERIAL_EARLYCON
+scripts/config --enable VIRTIO
+scripts/config --enable VIRTIO_MMIO
+scripts/config --enable VIRTIO_BLK
+scripts/config --enable VIRTIO_NET
+scripts/config --enable VIRTIO_CONSOLE
+scripts/config --enable HW_RANDOM_VIRTIO
 
 # Arch Linux ARM root filesystem and common storage/networking features.
-scripts/config --enable CONFIG_DEVTMPFS
-scripts/config --enable CONFIG_DEVTMPFS_MOUNT
-scripts/config --enable CONFIG_PROC_FS
-scripts/config --enable CONFIG_SYSFS
-scripts/config --enable CONFIG_TMPFS
-scripts/config --enable CONFIG_EXT4_FS
-scripts/config --enable CONFIG_FUSE_FS
-scripts/config --enable CONFIG_OVERLAY_FS
-scripts/config --enable CONFIG_VFAT_FS
-scripts/config --enable CONFIG_INET
-scripts/config --enable CONFIG_IPV6
-scripts/config --enable CONFIG_PACKET
-scripts/config --enable CONFIG_UNIX
-scripts/config --enable CONFIG_TUN
-scripts/config --enable CONFIG_VETH
-scripts/config --enable CONFIG_BRIDGE
-scripts/config --enable CONFIG_NETFILTER
-scripts/config --enable CONFIG_NF_TABLES
-scripts/config --enable CONFIG_IP_NF_IPTABLES
-scripts/config --enable CONFIG_IP_NF_NAT
+scripts/config --enable DEVTMPFS
+scripts/config --enable DEVTMPFS_MOUNT
+scripts/config --enable PROC_FS
+scripts/config --enable SYSFS
+scripts/config --enable TMPFS
+scripts/config --enable EXT4_FS
+scripts/config --enable FUSE_FS
+scripts/config --enable OVERLAY_FS
+scripts/config --enable VFAT_FS
+scripts/config --enable INET
+scripts/config --enable IPV6
+scripts/config --enable PACKET
+scripts/config --enable UNIX
+scripts/config --enable TUN
+scripts/config --enable VETH
+scripts/config --enable BRIDGE
+scripts/config --enable NETFILTER
+scripts/config --enable NF_TABLES
+scripts/config --enable IP_NF_IPTABLES
+scripts/config --enable IP_NF_NAT
 
 # Namespaces, cgroups, seccomp, and eBPF: enable real kernel facilities rather
 # than faking container capabilities in userspace.
-scripts/config --enable CONFIG_NAMESPACES
-scripts/config --enable CONFIG_UTS_NS
-scripts/config --enable CONFIG_IPC_NS
-scripts/config --enable CONFIG_PID_NS
-scripts/config --enable CONFIG_NET_NS
-scripts/config --enable CONFIG_USER_NS
-scripts/config --enable CONFIG_TIME_NS
-scripts/config --enable CONFIG_CGROUPS
-scripts/config --enable CONFIG_CGROUP_PIDS
-scripts/config --enable CONFIG_CGROUP_FREEZER
-scripts/config --enable CONFIG_CGROUP_CPUACCT
-scripts/config --enable CONFIG_CGROUP_SCHED
-scripts/config --enable CONFIG_CFS_BANDWIDTH
-scripts/config --enable CONFIG_MEMCG
-scripts/config --enable CONFIG_BLK_CGROUP
-scripts/config --enable CONFIG_CGROUP_DEVICE
-scripts/config --enable CONFIG_SECCOMP
-scripts/config --enable CONFIG_SECCOMP_FILTER
-scripts/config --enable CONFIG_BPF
-scripts/config --enable CONFIG_BPF_SYSCALL
-scripts/config --enable CONFIG_BPF_JIT
-scripts/config --enable CONFIG_CHECKPOINT_RESTORE
-scripts/config --enable CONFIG_FHANDLE
-scripts/config --enable CONFIG_INOTIFY_USER
-scripts/config --enable CONFIG_FANOTIFY
-scripts/config --enable CONFIG_EVENTFD
-scripts/config --enable CONFIG_SIGNALFD
-scripts/config --enable CONFIG_TIMERFD
+scripts/config --enable NAMESPACES
+scripts/config --enable UTS_NS
+scripts/config --enable IPC_NS
+scripts/config --enable PID_NS
+scripts/config --enable NET_NS
+scripts/config --enable USER_NS
+scripts/config --enable TIME_NS
+scripts/config --enable CGROUPS
+scripts/config --enable CGROUP_PIDS
+scripts/config --enable CGROUP_FREEZER
+scripts/config --enable CGROUP_CPUACCT
+scripts/config --enable CGROUP_SCHED
+scripts/config --enable CFS_BANDWIDTH
+scripts/config --enable MEMCG
+scripts/config --enable BLK_CGROUP
+scripts/config --enable CGROUP_DEVICE
+scripts/config --enable SECCOMP
+scripts/config --enable SECCOMP_FILTER
+scripts/config --enable BPF
+scripts/config --enable BPF_SYSCALL
+scripts/config --enable BPF_JIT
+scripts/config --enable CHECKPOINT_RESTORE
+scripts/config --enable FHANDLE
+scripts/config --enable INOTIFY_USER
+scripts/config --enable FANOTIFY
+scripts/config --enable EVENTFD
+scripts/config --enable SIGNALFD
+scripts/config --enable TIMERFD
 
 make olddefconfig
 
