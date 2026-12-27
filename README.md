@@ -1,6 +1,6 @@
 <div align="center">
 
-# Aharou
+# GPT
 
 **手机上的 AI 助手、Coding Agent 与 Linux 开发环境**
 
@@ -8,9 +8,9 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-2563eb?style=for-the-badge)](LICENSE) [![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=for-the-badge&logo=android&logoColor=white)](#下载)<br />
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-7f52ff?style=for-the-badge&logo=kotlin&logoColor=white)](#技术信息) [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285f4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](#技术信息)<br />
-[![Latest release](https://img.shields.io/github/v/release/520huxiangli/Aharou?display_name=tag&include_prereleases&style=for-the-badge)](https://github.com/520huxiangli/Aharou/releases/latest) [![Downloads](https://img.shields.io/github/downloads/520huxiangli/Aharou/total?style=for-the-badge)](https://github.com/520huxiangli/Aharou/releases)
+[![Latest release](https://img.shields.io/github/v/release/AftPepper311389/Aharou?display_name=tag&include_prereleases&style=for-the-badge)](https://github.com/AftPepper311389/Aharou/releases/latest) [![Downloads](https://img.shields.io/github/downloads/AftPepper311389/Aharou/total?style=for-the-badge)](https://github.com/AftPepper311389/Aharou/releases)
 
-[下载最新版 APK](https://github.com/520huxiangli/Aharou/releases/latest) · [使用文档](https://520huxiangli.github.io/Aharou/) · [反馈问题](https://github.com/520huxiangli/Aharou/issues)
+[下载最新版 APK](https://github.com/AftPepper311389/Aharou/releases/latest) · [使用文档](https://AftPepper311389.github.io/Aharou/) · [反馈问题](https://github.com/AftPepper311389/Aharou/issues)
 
 </div>
 
@@ -24,7 +24,7 @@ Aharou 把 AI 助手和完整 Linux 开发环境装进手机。Agent 可以查�
 
 ## 下载
 
-1. 打开 [GitHub Releases](https://github.com/520huxiangli/Aharou/releases/latest)，下载最新的 `Aharou-*.apk`。
+1. 打开 [GitHub Releases](https://github.com/AftPepper311389/Aharou/releases/latest)，下载最新的 `Aharou-*.apk`。
 2. 按 Android 提示允许安装未知应用，然后安装。
 3. 首次启动会自动准备内置 Linux 环境。模型、密钥和服务端点由你自行配置，Aharou 不内置模型，也不绑定供应商。
 
@@ -70,5 +70,5 @@ Aharou 把 AI 助手和完整 Linux 开发环境装进手机。Agent 可以查�
 ## 反馈与贡献
 
 - **交流群**：QQ 群 **141882781**
-- **Bug 反馈与功能建议**：提交 [GitHub Issues](https://github.com/520huxiangli/Aharou/issues)，请附复现步骤、设备型号和系统版本。
-- **贡献代码**：欢迎提交 [Pull Request](https://github.com/520huxiangli/Aharou/pulls)。
+- **Bug 反馈与功能建议**：提交 [GitHub Issues](https://github.com/AftPepper311389/Aharou/issues)，请附复现步骤、设备型号和系统版本。
+- **贡献代码**：欢迎提交 [Pull Request](https://github.com/AftPepper311389/Aharou/pulls)。

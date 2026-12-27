@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aharou</string>
+    <string name="app_name">GPT</string>
     <string name="napcat_service_title">QQ personal</string>
     <string name="napcat_mode_official">Bot oficial</string>
     <string name="napcat_mode_personal">QQ personal</string>

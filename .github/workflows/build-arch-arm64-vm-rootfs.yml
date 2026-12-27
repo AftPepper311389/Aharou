@@ -1,0 +1,37 @@
+name: Build Arch Linux ARM64 VM Rootfs
+on:
+  push:
+    branches:
+      - gpt-port
+    paths:
+      - ".github/workflows/build-arch-arm64-vm-rootfs.yml"
+      - "scripts/build-arch-arm64-vm-rootfs.sh"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arch-arm64-vm-rootfs-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    name: Verify and package Arch Linux ARM64 rootfs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install rootfs image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends e2fsprogs gnupg libarchive-tools qemu-utils
+      - name: Verify official signature and build persistent VM disk
+        run: |
+          chmod +x scripts/build-arch-arm64-vm-rootfs.sh
+          sudo -E scripts/build-arch-arm64-vm-rootfs.sh "$RUNNER_TEMP/arch-arm64-vm-rootfs"
+      - name: Publish rootfs build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpt-archlinuxarm-aarch64-vm-rootfs-${{ github.sha }}
+          path: ${{ runner.temp }}/arch-arm64-vm-rootfs/
+          if-no-files-found: error
+          retention-days: 30

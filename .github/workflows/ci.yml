@@ -1,11 +1,11 @@
 name: CI
 
-# push 到 master 或 PR 时触发：构建 universal debug（单 flavor 冒烟）+ 跑单元测试。
+# push 到 master/gpt-port 或 PR 时触发：构建 universal debug（单 flavor 冒烟）+ 跑单元测试。
 # 目的是合入前的兜底门禁，避免编译错误/回归推迟到打 tag 发版当天才暴露。
 # 打 v* tag 的发版构建走 android-release.yml，不在这里。
 on:
   push:
-    branches: [ master ]
+    branches: [ master, gpt-port ]
     # 提示词、技能及用户手册会进入 APK，不能按扩展名忽略 Markdown。
     paths-ignore:
       - 'docs/**'
@@ -120,6 +120,15 @@ jobs:
       # 不构全量三 flavor，省三倍 Kotlin 编译。
       - name: Build universal debug (smoke)
         run: ./gradlew :app:assembleUniversalDebug --stacktrace
+
+      # Publish the installable debug APK for the active development branch.
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GPT-android-universal-debug
+          path: app/build/outputs/apk/universal/debug/app-universal-debug.apk
+          if-no-files-found: error
+          retention-days: 14
 
       # 单元测试（:core-pure 纯 JVM 单测 + :app 单测）。
       # 只跑 universal debug 变体：单测逻辑与 flavor 无关（flavor 仅影响 abiFilters/assets），
