@@ -9,7 +9,6 @@ import com.aharou.feature.settings.data.remote.ModelMetadataService
 import com.aharou.feature.settings.data.repository.DefaultModelSettingsRepository
 import com.aharou.feature.settings.data.repository.ExecutionModeHolder
 import com.aharou.feature.settings.data.repository.GeneralSettingsRepository
-import com.aharou.feature.settings.data.repository.UpdateCheckSettingsRepository
 import com.aharou.feature.settings.domain.model.AIProviderConfig
 import com.aharou.feature.settings.domain.model.DashboardContext
 import com.aharou.feature.settings.domain.model.ModelMetadata
@@ -41,8 +40,6 @@ class ChatSettingsViewModel @Inject constructor(
     defaults: DefaultModelSettingsRepository,
     executionModeHolder: ExecutionModeHolder,
     remoteSshConnection: RemoteSshConnection,
-    private val updateSettings: UpdateCheckSettingsRepository,
-    private val updates: AppUpdateController,
 ) : ViewModel() {
     val providers = shared.providers
     val modelMetadata = shared.modelMetadata
@@ -59,16 +56,7 @@ class ChatSettingsViewModel @Inject constructor(
     fun refreshProviderDashboard(provider: AIProviderConfig, context: DashboardContext? = null, force: Boolean = false) =
         shared.refreshProviderDashboard(provider, context, force)
 
-    val updateCheckState = updates.checkState
-    val updateDownloadState = updates.downloadState
-    fun currentAppVersion() = updateSettings.currentVersionName()
-    fun checkUpdate(manual: Boolean) = updates.check(manual)
-    fun dismissUpdateCheck() = updates.dismiss()
-    fun downloadUpdate() = updates.download()
-    fun cancelDownload() = updates.cancelDownload()
-    fun claimUpdateSystemInstall(request: UpdateDownloadUiState.Ready) = updates.claim(request)
-    fun reportUpdateSystemInstallFailed(request: UpdateDownloadUiState.Ready) = updates.installer.failed(request)
-    fun onUpdateSystemInstallerReturned() = updates.installer.returned()
+
 }
 
 // 两个页面必须共享同一份排序、模型能力和面板失效状态，避免重复订阅并解密供应商列表。
