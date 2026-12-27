@@ -121,6 +121,15 @@ jobs:
       - name: Build universal debug (smoke)
         run: ./gradlew :app:assembleUniversalDebug --stacktrace
 
+      # Publish the installable debug APK for the active development branch.
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GPT-android-universal-debug
+          path: app/build/outputs/apk/universal/debug/app-universal-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
       # 单元测试（:core-pure 纯 JVM 单测 + :app 单测）。
       # 只跑 universal debug 变体：单测逻辑与 flavor 无关（flavor 仅影响 abiFilters/assets），
       # 跑全 flavor 6 变体是重复编译，无额外覆盖。
