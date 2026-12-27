@@ -114,13 +114,11 @@ import com.aharou.feature.settings.data.repository.BackgroundSettingsRepository
 import com.aharou.feature.settings.data.repository.ScreenOnSettingsRepository
 import com.aharou.feature.settings.data.repository.ThemeSettingsRepository
 import com.aharou.feature.settings.presentation.ChatSettingsViewModel
-import com.aharou.feature.settings.presentation.component.githubReleaseUrl
 import com.aharou.feature.settings.presentation.component.rememberSettingsViewModel
 import com.aharou.feature.settings.presentation.component.AppThemeHost
 import com.aharou.feature.settings.presentation.component.SettingsScreen
 import com.aharou.feature.settings.presentation.component.rememberAppAppearance
 import com.aharou.feature.settings.presentation.component.decodeBackgroundBitmap
-import com.aharou.feature.settings.presentation.component.openUrl
 import com.aharou.feature.settings.presentation.component.settingsPageBackground
 import com.aharou.feature.terminal.domain.TerminalKeepaliveService
 import com.aharou.feature.terminal.presentation.TerminalViewModel
