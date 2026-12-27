@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ARCH_ARM_KEY="68B3537F39A313B3E574D06777193F152BDBE6A6"
-ROOTFS_URL="https://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz"
+ROOTFS_URL="http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz"
 WORK_ROOT="${RUNNER_TEMP:-/tmp}/gpt-arch-rootfs"
 OUT_DIR="${1:-${PWD}/dist/archlinuxarm-aarch64-vm}"
 mkdir -p "$WORK_ROOT" "$OUT_DIR"
