@@ -1,0 +1,45 @@
+name: Build Linux 7.4 ARM64 VM Kernel
+
+on:
+  push:
+    branches:
+      - gpt-port
+    paths:
+      - ".github/workflows/build-linux-7.4-arm64.yml"
+      - "scripts/build-linux-7.4-arm64.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-7.4-arm64-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and audit Linux 7.4 ARM64
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ARM64 kernel build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential flex gcc-aarch64-linux-gnu \
+            libelf-dev libssl-dev pahole python3 rsync tar xz-utils
+
+      - name: Build kernel and verify required features
+        run: |
+          chmod +x scripts/build-linux-7.4-arm64.sh
+          scripts/build-linux-7.4-arm64.sh "$RUNNER_TEMP/linux-7.4-arm64"
+
+      - name: Publish kernel build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpt-linux-7.4-arm64-${{ github.sha }}
+          path: ${{ runner.temp }}/linux-7.4-arm64/
+          if-no-files-found: error
+          retention-days: 30
