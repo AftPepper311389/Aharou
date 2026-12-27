@@ -17,40 +17,44 @@ claiming that Linux 7.4 is active.
 
 The ARM64 guest kernel is built from the upstream Linux 7.4 source archive for
 QEMU's generic `virt` machine. The build enables and audits real kernel facilities
-needed by a useful CLI development guest, including:
+needed by a useful CLI development guest, including VirtIO block, network, console
+and MMIO; ext4, FUSE, OverlayFS, tmpfs, procfs, sysfs and devtmpfs; IPv4/IPv6, TUN,
+veth, bridge and netfilter; namespaces, cgroups, seccomp/filter, eBPF/JIT, modules
+and module unloading.
 
-- VirtIO block, network, console and MMIO transports.
-- ext4, FUSE, OverlayFS, tmpfs, procfs, sysfs and devtmpfs.
-- IPv4/IPv6, TUN, veth, bridge and netfilter.
-- UTS, IPC, PID, network, user and time namespaces.
-- cgroups, seccomp/filter and eBPF/JIT.
-- Kernel modules and module unloading.
+The kernel artifact includes the bootable ARM64 Image, exact kernel configuration,
+module tree, release string and SHA-256 checksums. The target release is
+`7.4.0-gpt-vm`: the `-gpt-vm` suffix identifies this build and is supplied through
+the kernel build's standard LOCALVERSION mechanism; it does not spoof the upstream
+7.4 version.
 
-The build artifact includes the bootable ARM64 Image, exact kernel configuration,
-module tree, release string and SHA-256 checksums. A CI pass proves compilation and
-configuration only; it does not prove that the Android app can boot the VM or that
-all hardware-specific guest devices are supported.
+## Arch Linux ARM guest image
+
+The guest root filesystem is built from the official Arch Linux ARM generic AArch64
+bootstrap archive. Its detached signature is verified against the Arch Linux ARM
+release signing key before extraction. The resulting ext4 filesystem is converted
+to a sparse qcow2 disk image for persistent use by the VM.
+
+The guest's first-boot systemd service initializes the Arch Linux ARM pacman keyring,
+generates SSH host keys, and installs the app-provided SSH public key delivered over
+QEMU fw_cfg. SSH password authentication is disabled. The app must never embed a
+fixed private key or shared default password.
 
 ## Runtime integration requirements
 
-The VM integration must:
+The VM integration must boot the guest kernel and Arch Linux ARM root filesystem as
+a real VM; persist the guest disk in app-private storage; expose only explicit
+user-approved shared folders; and route terminal, command, background terminal and
+agent execution through the same guest. A failed VM startup must not fall back to
+Android `/system/bin/sh`.
 
-1. Boot the guest kernel and an Arch Linux ARM AArch64 root filesystem as a real VM.
-2. Keep the guest disk in app-private persistent storage so pacman-installed packages
-   survive terminal exit, process death and device reboot.
-3. Expose only explicit user-approved shared folders. Never bind Android system,
-   vendor, data-private or APEX directories into the guest.
-4. Route terminal, command, background terminal and agent execution through the same
-   guest runtime. A failed guest startup must not fall back to Android
-   `/system/bin/sh`.
-5. Distinguish guest kernel capabilities from host hardware passthrough. A feature
-   present in the kernel configuration is not necessarily usable if the virtual
-   machine does not expose the corresponding device.
-6. Report the actual guest `uname -r`, kernel config and available modules. Do not
-   synthesize version strings or capability claims.
+Kernel configuration does not guarantee hardware passthrough. The app must report
+the actual guest `uname -r`, kernel config and available modules, and distinguish
+kernel features from virtual devices actually exposed by QEMU.
 
 ## Release status
 
-This document records the architecture contract. The kernel build workflow creates
-a kernel artifact; VM boot, Android integration, guest image creation and device
-validation remain separate implementation and verification steps.
+The Linux 7.4 kernel build and signed Arch Linux ARM disk-image build are CI
+milestones. They do not prove that Android can boot the VM. QEMU Android packaging,
+VM process lifecycle, SSH/terminal integration, workspace file access, persistence
+and device validation remain separate implementation steps.
