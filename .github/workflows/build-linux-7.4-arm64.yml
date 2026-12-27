@@ -20,6 +20,7 @@ jobs:
   build:
     name: Build and audit Linux 7.4 ARM64
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
