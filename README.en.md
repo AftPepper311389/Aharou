@@ -1,6 +1,6 @@
 <div align="center">
 
-# Aharou
+# GPT
 
 **AI assistant, coding agent, and Linux development environment for Android**
 
@@ -8,9 +8,9 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-2563eb?style=for-the-badge)](LICENSE) [![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=for-the-badge&logo=android&logoColor=white)](#download)<br />
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-7f52ff?style=for-the-badge&logo=kotlin&logoColor=white)](#tech-stack) [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285f4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](#tech-stack)<br />
-[![Latest release](https://img.shields.io/github/v/release/520huxiangli/Aharou?display_name=tag&include_prereleases&style=for-the-badge)](https://github.com/520huxiangli/Aharou/releases/latest) [![Downloads](https://img.shields.io/github/downloads/520huxiangli/Aharou/total?style=for-the-badge)](https://github.com/520huxiangli/Aharou/releases)
+[![Latest release](https://img.shields.io/github/v/release/AftPepper311389/Aharou?display_name=tag&include_prereleases&style=for-the-badge)](https://github.com/AftPepper311389/Aharou/releases/latest) [![Downloads](https://img.shields.io/github/downloads/AftPepper311389/Aharou/total?style=for-the-badge)](https://github.com/AftPepper311389/Aharou/releases)
 
-[Download latest APK](https://github.com/520huxiangli/Aharou/releases/latest) · [Documentation](https://520huxiangli.github.io/Aharou/) · [Report an issue](https://github.com/520huxiangli/Aharou/issues)
+[Download latest APK](https://github.com/AftPepper311389/Aharou/releases/latest) · [Documentation](https://AftPepper311389.github.io/Aharou/) · [Report an issue](https://github.com/AftPepper311389/Aharou/issues)
 
 </div>
 
@@ -24,7 +24,7 @@ Aharou brings an AI assistant and a full Linux development environment to your p
 
 ## Download
 
-1. Open [GitHub Releases](https://github.com/520huxiangli/Aharou/releases/latest) and download the latest `Aharou-*.apk`.
+1. Open [GitHub Releases](https://github.com/AftPepper311389/Aharou/releases/latest) and download the latest `Aharou-*.apk`.
 2. Allow installation from unknown apps when Android prompts you, then install.
 3. On first launch, Aharou prepares its built-in Linux environment. Configure your own models, keys and endpoints; Aharou does not bundle a model or lock you to a provider.
 
@@ -70,5 +70,5 @@ This project is based on [AiCode](https://github.com/jieapi/AiCode): portions ar
 ## Feedback and contributions
 
 - **Community**: QQ group **141882781**
-- **Bug reports and feature requests**: open a [GitHub issue](https://github.com/520huxiangli/Aharou/issues) with reproduction steps, device model and Android version.
-- **Code contributions**: pull requests are welcome at [GitHub](https://github.com/520huxiangli/Aharou/pulls).
+- **Bug reports and feature requests**: open a [GitHub issue](https://github.com/AftPepper311389/Aharou/issues) with reproduction steps, device model and Android version.
+- **Code contributions**: pull requests are welcome at [GitHub](https://github.com/AftPepper311389/Aharou/pulls).
