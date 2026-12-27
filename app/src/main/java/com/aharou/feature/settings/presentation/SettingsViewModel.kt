@@ -56,8 +56,6 @@ import com.aharou.feature.agent.domain.subagent.InjectPart
 import com.aharou.feature.agent.domain.tool.ToolRegistry
 import com.aharou.feature.settings.data.remote.ModelApiService
 import com.aharou.feature.settings.data.remote.ModelTestResult
-import com.aharou.feature.settings.data.repository.UpdateCheckSettingsRepository
-import com.aharou.feature.settings.data.repository.UpdatePreferences
 import com.aharou.feature.settings.data.repository.VoiceSttSettingsRepository
 import com.aharou.feature.settings.data.repository.VoiceTtsSettingsRepository
 import com.aharou.feature.settings.data.repository.VoiceWakeSettingsRepository
@@ -66,7 +64,6 @@ import android.app.role.RoleManager
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
-import com.aharou.feature.settings.data.repository.UpdateChannel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.aharou.feature.settings.data.repository.AppThemeMode
 import com.aharou.feature.voice.assistant.AharouVoiceInteractionService
@@ -151,46 +148,6 @@ data class LogViewerUiState(
 /** 日志查看器的数据源：应用日志按天滚动，AI 日志按会话一个文件，两者分开看。 */
 enum class LogSource { APP, AI }
 
-/** 检查更新弹窗状态（全局弹窗宿主在主页 AppNavigation 层渲染，自动/手动共用）。 */
-sealed interface UpdateCheckUiState {
-    data object Idle : UpdateCheckUiState
-    data object Checking : UpdateCheckUiState
-    data object UpToDate : UpdateCheckUiState
-    data class NewVersion(
-        val latestTag: String,
-        val changelog: String,
-        /** release 里挑出的 APK 资产名；为 null 时只能走浏览器兜底。 */
-        val apkAssetName: String? = null,
-        val apkAssetSize: Long = 0L,
-        /** 该资产的 sha256（剥掉 `sha256:` 前缀）；为 null 时下载后不校验。 */
-        val apkAssetDigest: String? = null
-    ) : UpdateCheckUiState
-    data class Error(val message: String) : UpdateCheckUiState
-}
-
-/** 应用内下载更新包的状态（在检查更新弹窗里展示进度）。 */
-sealed interface UpdateDownloadUiState {
-    data object Idle : UpdateDownloadUiState
-
-    /** 正在挑选可用的下载源（cnb 发布仓 → 加速镜像 → GitHub 原链）。 */
-    data object Resolving : UpdateDownloadUiState
-
-    data class Downloading(
-        val bytesRead: Long,
-        val totalBytes: Long,
-        val sourceUrl: String
-    ) : UpdateDownloadUiState
-
-    /** 下载完成，等交给系统安装器。 */
-    data class Ready(
-        val apkPath: String, val versionTag: String, val requestId: String,
-        val installError: String? = null, val autoPending: Boolean = false
-    ) : UpdateDownloadUiState
-    data class Installing(val request: Ready, val silent: Boolean) : UpdateDownloadUiState
-
-    data class Failed(val message: String? = null) : UpdateDownloadUiState
-}
-
 /** 子代理列表页的 UI 状态：定义内容 + 来源作用域 + 启停状态。 */
 data class SubAgentUiEntry(
     val name: String,
@@ -256,8 +213,6 @@ class SettingsViewModel @Inject constructor(
     private val executionModeHolder: ExecutionModeHolder,
     private val remoteSshConnection: RemoteSshConnection,
     private val remoteRepository: RemoteRepository,
-    private val updateCheckSettingsRepository: UpdateCheckSettingsRepository,
-    private val updates: AppUpdateController,
     private val providerDashboardRunner: ProviderDashboardRunner,
     private val terminalSettingsRepository: TerminalSettingsRepository,
     private val proxySettingsRepository: ProxySettingsRepository,
@@ -586,17 +541,6 @@ class SettingsViewModel @Inject constructor(
 
     private val _logViewerState = MutableStateFlow(LogViewerUiState())
     val logViewerState: StateFlow<LogViewerUiState> = _logViewerState.asStateFlow()
-
-    private fun <T> updatePreference(read: (UpdatePreferences) -> T) =
-        updateCheckSettingsRepository.preferences.map { read(it) }.stateIn(
-            viewModelScope, SharingStarted.Eagerly, read(updateCheckSettingsRepository.preferences.value)
-        )
-    val updateCheckEnabled = updatePreference { it.check }
-    val updateCheckChannel = updatePreference { it.channel }
-    val autoDownloadEnabled = updatePreference { it.download }
-    val autoInstallEnabled = updatePreference { it.install }
-    /** 关于页只读展示：最近一次检查结果（含手动检查），初值来自持久化记录。 */
-    val lastVersionCheck = updateCheckSettingsRepository.lastCheckSnapshot
 
     private val _keepaliveEnabled = MutableStateFlow(false)
     val keepaliveEnabled: StateFlow<Boolean> = _keepaliveEnabled.asStateFlow()
@@ -1374,14 +1318,6 @@ class SettingsViewModel @Inject constructor(
             logSettingsRepository.setLevel(level)
         }
     }
-
-    // ── 检查更新 ──
-
-    fun checkUpdate(manual: Boolean) = updates.check(manual)
-    fun setUpdateCheckEnabled(enabled: Boolean) { updateCheckSettingsRepository.autoCheckEnabled = enabled }
-    fun setAutoDownloadEnabled(enabled: Boolean) { updateCheckSettingsRepository.autoDownloadEnabled = enabled }
-    fun setAutoInstallEnabled(enabled: Boolean) { updateCheckSettingsRepository.autoInstallEnabled = enabled }
-    fun setUpdateCheckChannel(channel: UpdateChannel) { updateCheckSettingsRepository.channel = channel }
 
     /**
      * 判断日志行是否属于某个 MCP server：只认 MCP 组件写下的日志（tag 以 `Mcp` 开头，
